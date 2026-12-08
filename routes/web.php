@@ -106,3 +106,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/ressources/{ressource}/preview', [RessourceRechercheController::class, 'preview'])->name('ressources.preview');
     Route::get('/ressources/{ressource}/download', [RessourceRechercheController::class, 'download'])->name('ressources.download');
 });
+
+Route::get('/storage/{path}', function (string $path) {
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('path', '.*');
